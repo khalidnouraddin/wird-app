@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b32">
+<title>وِرد</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#f5f2e9;color:#203b32;
+font-family:Tahoma,Arial,sans-serif;text-align:center
+}
+header{
+background:#173b32;color:#e8cf91;
+padding:25px 15px;border-bottom:4px solid #bd9b51
+}
+h1{font-size:38px;margin:5px}
+header p{margin:8px;color:#fff}
+main{max-width:480px;margin:auto;padding:18px}
+.card{
+background:white;border-radius:20px;padding:20px;
+margin:16px 0;box-shadow:0 4px 14px #00000012
+}
+h2{color:#98752f;margin:5px}
+.count{font-size:48px;font-weight:bold;margin:18px}
+button{
+border:0;border-radius:14px;padding:13px 20px;
+font-size:17px;cursor:pointer;margin:5px
+}
+.add{background:#b8954d;color:white;width:145px;height:65px;font-size:23px}
+.reset{background:#eee5d3;color:#493d28}
+.save{background:#173b32;color:white}
+input{
+padding:13px;border:1px solid #ddd;border-radius:10px;
+font-size:16px;width:90%;margin:7px
+}
+footer{padding:20px;color:#887b62;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>وِرد</h1>
+<p>أورادك اليومية • اذكر الله بقلب حاضر</p>
+</header>
+<main>
+<section class="card">
+<h2>الصلاة على النبي ﷺ</h2>
+<p>اللهم صل وسلم على نبينا محمد</p>
+<div class="count" id="c1">0</div>
+<button class="add" onclick="inc(1)">+ تسبيح</button>
+<br>
+<button class="reset" onclick="resetCount(1)">تصفير</button>
+<br>
+<input id="g1" type="number" min="1" placeholder="هدف يومي اختياري">
+</section>
+
+<section class="card">
+<h2>الاستغفار</h2>
+<p>أستغفر الله العظيم وأتوب إليه</p>
+<div class="count" id="c2">0</div>
+<button class="add" onclick="inc(2)">+ استغفار</button>
+<br>
+<button class="reset" onclick="resetCount(2)">تصفير</button>
+<br>
+<input id="g2" type="number" min="1" placeholder="هدف يومي اختياري">
+</section>
+
+<section class="card">
+<h2>وردي الخاص</h2>
+<input id="customName" placeholder="اكتب الذكر الذي تختاره">
+<div class="count" id="c3">0</div>
+<button class="add" onclick="inc(3)">+ إضافة</button>
+<br>
+<button class="reset" onclick="resetCount(3)">تصفير</button>
+<br>
+<input id="g3" type="number" min="1" placeholder="هدف يومي اختياري">
+</section>
+</main>
+<footer>وِرد • جعل الله أوقاتكم عامرة بذكره</footer>
+
+<script>
+let counts=[0,0,0];
+function load(){
+try{
+counts=JSON.parse(localStorage.getItem("wirdCounts"))||[0,0,0];
+}catch(e){counts=[0,0,0]}
+document.getElementById("customName").value=
+localStorage.getItem("wirdName")||"";
+[1,2,3].forEach(i=>{
+document.getElementById("g"+i).value=
+localStorage.getItem("goal"+i)||"";
+});
+draw();
+}
+function draw(){
+[1,2,3].forEach(i=>{
+document.getElementById("c"+i).textContent=
+counts[i-1];
+});
+}
+function inc(i){
+counts[i-1]++;
+localStorage.setItem("wirdCounts",JSON.stringify(counts));
+draw();
+}
+function resetCount(i){
+if(confirm("هل تريد تصفير هذا العداد؟")){
+counts[i-1]=0;
+localStorage.setItem("wirdCounts",JSON.stringify(counts));
+draw();
+}
+}
+document.getElementById("customName").addEventListener("input",e=>{
+localStorage.setItem("wirdName",e.target.value);
+});
+[1,2,3].forEach(i=>{
+document.getElementById("g"+i).addEventListener("input",e=>{
+localStorage.setItem("goal"+i,e.target.value);
+});
+});
+load();
+</script>
+</body>
+</html>
