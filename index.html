@@ -3,48 +3,75 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b32">
 <title>وِرد</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;background:#f5f2e9;color:#203b32;
-font-family:Tahoma,Arial,sans-serif;text-align:center
+ margin:0;
+ background:#f5f2e9;
+ color:#203b32;
+ font-family:Tahoma,Arial,sans-serif;
+ text-align:center;
 }
 header{
-background:#173b32;color:#e8cf91;
-padding:25px 15px;border-bottom:4px solid #bd9b51
+ background:#173b32;
+ color:#e8cf91;
+ padding:25px 15px;
+ border-bottom:4px solid #bd9b51;
 }
 h1{font-size:38px;margin:5px}
-header p{margin:8px;color:#fff}
+header p{margin:8px;color:white}
 main{max-width:480px;margin:auto;padding:18px}
 .card{
-background:white;border-radius:20px;padding:20px;
-margin:16px 0;box-shadow:0 4px 14px #00000012
+ background:white;
+ border-radius:20px;
+ padding:20px;
+ margin:16px 0;
+ box-shadow:0 4px 14px #00000012;
 }
 h2{color:#98752f;margin:5px}
-.count{font-size:48px;font-weight:bold;margin:18px}
-button{
-border:0;border-radius:14px;padding:13px 20px;
-font-size:17px;cursor:pointer;margin:5px
+.count{
+ font-size:48px;
+ font-weight:bold;
+ margin:18px;
 }
-.add{background:#b8954d;color:white;width:145px;height:65px;font-size:23px}
+button{
+ border:0;
+ border-radius:14px;
+ padding:13px 20px;
+ font-size:17px;
+ cursor:pointer;
+ margin:5px;
+}
+.add{background:#b8954d;color:white}
 .reset{background:#eee5d3;color:#493d28}
 .save{background:#173b32;color:white}
+.voice{background:#173b32;color:white;width:90%}
 input{
-padding:13px;border:1px solid #ddd;border-radius:10px;
-font-size:16px;width:90%;margin:7px
+ padding:13px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ font-size:16px;
+ width:90%;
+ margin:7px;
 }
+#voiceStatus{color:#98752f;font-size:14px}
 footer{padding:20px;color:#887b62;font-size:13px}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>وِرد</h1>
-<p>أورادك اليومية • اذكر الله بقلب حاضر</p>
+<p>أذكارك اليومية • اذكر الله بقلب حاضر</p>
 </header>
+
 <main>
+
 <section class="card">
 <h2>الصلاة على النبي ﷺ</h2>
 <p>اللهم صل وسلم على نبينا محمد</p>
@@ -53,7 +80,8 @@ footer{padding:20px;color:#887b62;font-size:13px}
 <br>
 <button class="reset" onclick="resetCount(1)">تصفير</button>
 <br>
-<input id="g1" type="number" min="1" placeholder="هدف يومي اختياري">
+<input id="g1" type="number" min="1"
+placeholder="هدف يومي اختياري">
 </section>
 
 <section class="card">
@@ -64,63 +92,190 @@ footer{padding:20px;color:#887b62;font-size:13px}
 <br>
 <button class="reset" onclick="resetCount(2)">تصفير</button>
 <br>
-<input id="g2" type="number" min="1" placeholder="هدف يومي اختياري">
+<input id="g2" type="number" min="1"
+placeholder="هدف يومي اختياري">
+
+<hr>
+
+<button class="voice" id="voiceBtn"
+onclick="startVoice()">🎙️ تشغيل العد الصوتي</button>
+
+<p id="voiceStatus">الاستماع متوقف</p>
 </section>
 
 <section class="card">
 <h2>وردي الخاص</h2>
-<input id="customName" placeholder="اكتب الذكر الذي تختاره">
+<input id="customName"
+placeholder="اكتب الذكر الذي تختاره">
 <div class="count" id="c3">0</div>
 <button class="add" onclick="inc(3)">+ إضافة</button>
 <br>
 <button class="reset" onclick="resetCount(3)">تصفير</button>
 <br>
-<input id="g3" type="number" min="1" placeholder="هدف يومي اختياري">
+<input id="g3" type="number" min="1"
+placeholder="هدف يومي اختياري">
 </section>
+
 </main>
-<footer>وِرد • جعل الله أوقاتكم عامرة بذكره</footer>
+
+<footer>
+وِرد • جعل الله أوقاتكم عامرة بذكره
+</footer>
 
 <script>
 let counts=[0,0,0];
+
 function load(){
-try{
-counts=JSON.parse(localStorage.getItem("wirdCounts"))||[0,0,0];
-}catch(e){counts=[0,0,0]}
-document.getElementById("customName").value=
-localStorage.getItem("wirdName")||"";
-[1,2,3].forEach(i=>{
-document.getElementById("g"+i).value=
-localStorage.getItem("goal"+i)||"";
-});
-draw();
+ try{
+ counts=JSON.parse(localStorage.getItem("wirdCounts"))||[0,0,0];
+ }catch(e){counts=[0,0,0]}
+
+ document.getElementById("customName").value=
+ localStorage.getItem("wirdName")||"";
+
+ [1,2,3].forEach(i=>{
+ document.getElementById("g"+i).value=
+ localStorage.getItem("goal"+i)||"";
+ });
+
+ draw();
 }
+
 function draw(){
-[1,2,3].forEach(i=>{
-document.getElementById("c"+i).textContent=
-counts[i-1];
-});
+ [1,2,3].forEach(i=>{
+ document.getElementById("c"+i).textContent=counts[i-1];
+ });
 }
+
 function inc(i){
-counts[i-1]++;
-localStorage.setItem("wirdCounts",JSON.stringify(counts));
-draw();
+ counts[i-1]++;
+ localStorage.setItem("wirdCounts",JSON.stringify(counts));
+ draw();
 }
+
 function resetCount(i){
-if(confirm("هل تريد تصفير هذا العداد؟")){
-counts[i-1]=0;
-localStorage.setItem("wirdCounts",JSON.stringify(counts));
-draw();
+ if(confirm("هل تريد تصفير هذا العداد؟")){
+ counts[i-1]=0;
+ localStorage.setItem("wirdCounts",JSON.stringify(counts));
+ draw();
+ }
 }
-}
+
 document.getElementById("customName").addEventListener("input",e=>{
-localStorage.setItem("wirdName",e.target.value);
+ localStorage.setItem("wirdName",e.target.value);
 });
+
 [1,2,3].forEach(i=>{
-document.getElementById("g"+i).addEventListener("input",e=>{
-localStorage.setItem("goal"+i,e.target.value);
+ document.getElementById("g"+i).addEventListener("input",e=>{
+ localStorage.setItem("goal"+i,e.target.value);
+ });
 });
-});
+
+// التعرف الصوتي
+let voiceRecognition=null;
+let voiceActive=false;
+let lastCountAt=0;
+
+function normalizeArabic(s){
+ return s
+ .replace(/[ًٌٍَُِّْـ]/g,"")
+ .replace(/[إأآ]/g,"ا")
+ .replace(/[.,،!?؟]/g,"")
+ .trim();
+}
+
+function startVoice(){
+
+ const Speech=window.SpeechRecognition||
+ window.webkitSpeechRecognition;
+
+ if(!Speech){
+ document.getElementById("voiceStatus").textContent=
+ "المتصفح لا يدعم التعرف على الصوت";
+ return;
+ }
+
+ if(voiceActive){
+ voiceActive=false;
+ if(voiceRecognition) voiceRecognition.stop();
+ document.getElementById("voiceStatus").textContent=
+ "الاستماع متوقف";
+ document.getElementById("voiceBtn").textContent=
+ "🎙️ تشغيل العد الصوتي";
+ return;
+ }
+
+ voiceRecognition=new Speech();
+ voiceRecognition.lang="ar-SA";
+ voiceRecognition.continuous=true;
+ voiceRecognition.interimResults=false;
+
+ voiceRecognition.onresult=function(event){
+
+ for(let i=event.resultIndex;i<event.results.length;i++){
+
+ if(event.results[i].isFinal){
+
+ let spoken=normalizeArabic(
+ event.results[i][0].transcript
+ );
+
+ let now=Date.now();
+
+ if(spoken.includes("استغفر الله") &&
+ now-lastCountAt>500){
+
+ inc(2);
+ lastCountAt=now;
+
+ document.getElementById("voiceStatus").textContent=
+ "تم احتساب الاستغفار ✓";
+ }
+ }
+ }
+ };
+
+ voiceRecognition.onerror=function(event){
+
+ if(event.error==="not-allowed"||
+ event.error==="service-not-allowed"||
+ event.error==="audio-capture"){
+
+ voiceActive=false;
+ document.getElementById("voiceStatus").textContent=
+ "تحقق من إذن الميكروفون";
+ document.getElementById("voiceBtn").textContent=
+ "🎙️ تشغيل العد الصوتي";
+ }
+ };
+
+ voiceRecognition.onend=function(){
+ if(voiceActive){
+ setTimeout(()=>{
+ if(voiceActive){
+ try{voiceRecognition.start();}catch(e){}
+ }
+ },500);
+ }
+ };
+
+ voiceActive=true;
+
+ try{
+ voiceRecognition.start();
+ document.getElementById("voiceBtn").textContent=
+ "إيقاف الاستماع";
+ document.getElementById("voiceStatus").textContent=
+ "أنا أستمع إليك...";
+ }catch(e){
+ voiceActive=false;
+ document.getElementById("voiceStatus").textContent=
+ "تعذر تشغيل الميكروفون";
+ }
+}
+
 load();
 </script>
+
 </body>
 </html>
